@@ -1,0 +1,4 @@
+verify
+*.aux
+*.log
+*.out

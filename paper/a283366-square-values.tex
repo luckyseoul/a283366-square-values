@@ -1,0 +1,313 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=2.3cm,top=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,bm}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{accent}{HTML}{2C5F6B}
+\definecolor{boxbg}{HTML}{EDF5F5}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+
+\titleformat{\section}{\color{accent}\large\bfseries}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.5em}
+\newcommand{\para}[1]{\textcolor{accent}{\textbf{#1}}\enspace}
+
+\newtcolorbox{resultbox}{colback=boxbg,colframe=boxbg,boxrule=0pt,arc=0pt,
+  left=6pt,right=6pt,top=5pt,bottom=5pt,before skip=0.8em,after skip=0.8em}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{accent}{\textbf{A283366}}\enspace\textcolor{gray}{Restricted representations of odd integers}}
+\fancyhead[R]{\small\textcolor{gray}{Research draft\enspace/\enspace 12 December 2026}}
+\fancyfoot[R]{\small\textcolor{gray}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\leg}[2]{\bigl(\tfrac{#1}{#2}\bigr)}
+\newcommand{\one}{\mathbf{1}}
+
+\begin{document}
+
+{\LARGE\bfseries Small and large square values in Sun's A283366\par}
+\vspace{0.3em}
+{\small Nicholas Perry\enspace\textperiodcentered\enspace ORCID 0009-0006-4412-4445\enspace\textperiodcentered\enspace Independent researcher, Council Bluffs, Iowa\par}
+\vspace{0.4em}
+
+For odd $m=2n+1>0$, let $a(n)$ count signed, ordered triples of integers satisfying
+\[
+x^2+y^2+2z^2=m,\qquad h=2x+y+z\in\{w^2:w\ge 0\}\cup\{2^j:j\ge 0\},
+\]
+where $w,j$ are integers. Sun [1] conjectured that this count is always positive and equals one precisely at the thirteen indices in Section~1. The universal assertion remains open.
+
+Call $h$ admissible if at least one such triple realizes it. Almost every input has many small square values of $h$. Yet any argument that uses only small squares and arbitrary powers of two will miss infinitely many inputs if the square cutoff is too low.
+
+\begin{resultbox}
+\para{Theorem 1.}For each $\varepsilon>0$, among odd $m\in[X,2X]$ at most $O_\varepsilon(X^{3/4+\varepsilon})$ have fewer than $X^{1/4-\varepsilon}$ distinct admissible squares $h$. In particular this bounds the number of possible failures of Sun's conjecture up to $X$, by dyadic summation.\\
+For any $L(X)\to\infty$, the number of distinct admissible $h=w^2$ with $1\le w\le L(X)\log X$ tends to infinity in density. For each fixed $k$, only $o(X)$ odd $m$ in the interval have fewer than $k$ such values.
+\end{resultbox}
+
+\begin{resultbox}
+\para{Theorem 2.}For every $0<\eta<1$ there is a $c_\eta>0$ such that for all sufficiently large $X$, at least $X^{1-\eta}$ odd $m\in[X,2X]$ have two or more representations, yet every admissible $h$ is a square exceeding $c_\eta(\log X)^2\log\log X$ and none is a power of two.
+\end{resultbox}
+
+\section{An exact counting formula}
+
+Let $R(d)$ count ordered pairs of positive odd integers $(u,v)$ with $u^2+11v^2=4d$. Put $N=11m$. Then, summing over the union of allowed $h$ above with $2h^2<N$, we have
+\begin{equation}
+\boxed{\,a(n)=\sum_h\bigl(1+\one_{11\mid h}\bigr)R(N-2h^2).\,}
+\tag{1}
+\end{equation}
+Indeed, put $u=x-5y+6z$ and $v=x-y-2z$. Expanding gives the identity $u^2+11v^2+8h^2=44m$, so $u^2+11v^2=4(N-2h^2)$. Since $m$ is odd, $x+y$ is odd, and $u\equiv v\equiv x+y\pmod 2$. Hence $u$ and $v$ are odd, in particular nonzero, and $(|u|,|v|)$ is one of the pairs counted by $R(N-2h^2)$. The inverse map is
+\[
+44(x,y,z)=(16h+u+11v,\ 8h-5u-11v,\ 4h+3u-11v).
+\]
+It is integral exactly when $u\equiv-5h\bmod 11$ and $v\equiv u\bmod 4$. Reducing the identity modulo $11$ gives $u^2\equiv-8h^2\equiv 25h^2\bmod 11$, so $u\equiv\pm5h\bmod 11$. If $11\nmid h$ the two signs of $u$ are distinct modulo $11$ and exactly one is allowed; if $11\mid h$ then $11\mid u$ and both are allowed. Since $v$ is odd, $v$ and $-v$ differ modulo $4$, so each choice of $u$ determines one sign of $v$. This proves (1).
+
+\para{Finite check.}The program \texttt{verify.cpp} supplied with this note (Section~9) compares (1) to direct enumeration through $n=15\,881$. Counting with saturation at two through $n=100\,000\,000$ gives no zeros and precisely the following singletons.
+\[
+19,\ 32,\ 47,\ 115,\ 200,\ 974,\ 1271,\ 2240,\ 2549,\ 3185,\ 4865,\ 9254,\ 15881.
+\]
+
+\newpage
+\section{A mean-square estimate for the square restriction}
+
+Davenport and Heilbronn [2] studied mixed powers, and Wooley [3] treated a small variable in the three-squares problem. Sun and Zhao [6] recently obtained the optimal scale there: for any $\Psi\to\infty$, almost all $n$ with $4\nmid n$ and $n\not\equiv 7\bmod 8$ are $x^2+y^2+z^2$ with $0<z<\sqrt{\log n}\,\Psi(n)$, and this scale is best possible. We adapt the circle method to the odd lattice in (1) and a quartic variable. Our error estimate is uniform down to logarithmic scales. The scale $L(X)\log X$ in Theorem~1 is the analogue of Wooley's, and is probably not optimal. Since integers represented by $u^2+11v^2$ have density of order $(\log X)^{-1/2}$, the same density heuristic suggests that $w\le L(X)\sqrt{\log X}$ should suffice; we do not pursue this.
+
+Write $U=\sqrt X$, $2\le Y\le X^{1/4}$, and let $\cL=\log(2Y)$. In estimates below $C$ denotes an absolute positive constant that may increase between displays. Set
+\[
+P(r,s,w)=(r+\tfrac12)^2+11(s+\tfrac12)^2+2w^4.
+\]
+This is an integer polynomial after expansion. Let $f,g,k$ be fixed smooth functions valued in $[0,1]$, supported respectively in $(1,6)$, $(1/5,3/5)$, $(1/4,1/2)$, equal to one on $[2,5]$, $[3/10,2/5]$, $[3/10,2/5]$. Write
+\[
+W(a,b,c)=f(a)g(b)k(c),\quad T(\alpha)=\sum_{r,s,w\in\mathbb Z}W\Bigl(\frac{r+1/2}{U},\frac{s+1/2}{U},\frac wY\Bigr)\e(\alpha P(r,s,w)),
+\]
+where $\e(t)=\exp(2\pi it)$. Its $N$th Fourier coefficient $D(N)$ counts weighted positive pairs in (1) with $h=w^2$, $Y/4<w<Y/2$. When $N=11m$ with $m$ odd, each such pair gives at least one triple.
+
+For reduced $a/q$ write
+\[
+B_q(a)=q^{-3}\!\!\sum_{\bm r\bmod q}\!\e(aP(\bm r)/q),\quad A_q(N)=\sideset{}{^*}\sum_{a\bmod q}B_q(a)\e(-aN/q),\quad \Pi_Y(N)=\prod_{p\le Y}\Bigl(1+\!\!\sum_{\substack{j\ge1\\ p^j\le Y}}\!\!A_{p^j}(N)\Bigr).
+\]
+The star restricts the sum to units. Use $A_1=1$. Each factor is the density $p^{-2b}\#\{P=N\bmod p^b\}$ for $b=\lfloor\log_pY\rfloor$, by additive orthogonality. The Chinese remainder theorem gives multiplicativity of $A_q$.
+
+Set $\lambda=Y^4/X$, $\Phi(a,b,c)=a^2+11b^2+2\lambda c^4$, and
+\[
+I(t)=\int_{\mathbb R^3}W(\bm x)\e(t\Phi(\bm x))\,d\bm x,\qquad J(v)=\int_{\mathbb R}I(t)\e(-tv)\,dt.
+\]
+Integration by parts in $a$ gives $I(t)\ll_A(1+|t|)^{-A}$ uniformly. Changing variables from $a$ to $\Phi$ and using Fourier inversion gives $J(v)\asymp1$ for $11\le v\le22$. Indeed for $b,c\in[3/10,2/5]$ the positive root $a$ lies in $[2,5]$ and the Jacobian is $1/(2a)$.
+
+\begin{resultbox}
+\para{Mean-square lemma.}For the integers $11X\le N\le 22X$,
+\begin{equation}
+\sum_N\bigl|D(N)-YJ(N/X)\Pi_Y(N)\bigr|^2\ll XY\bigl(\log X+\cL^C\bigr).\tag{2}
+\end{equation}
+For odd $N$ divisible by $11$, $\Pi_Y(N)\gg\cL^{-C}$, and over these $N$ we have $\sum_N|\log\Pi_Y(N)|^2\ll X$.
+\end{resultbox}
+
+We prove the lemma in Sections 3--5. All frequency integrals over the circle use normalized Lebesgue measure.
+
+\section{Complete sums and local densities}
+
+Let $B_q(a;\bm j)$ insert the term $\bm j\cdot\bm r$ beside $aP(\bm r)$ in the complete sum. For all integer twists,
+\begin{equation}
+\sideset{}{^*}\sum_{a\bmod q}|B_q(a;\bm j)|^2\ll C(q),\qquad C(q)=q^{-3}\#\{r,s\bmod q:2r^4\equiv2s^4\bmod q\}.\tag{3}
+\end{equation}
+Each unnormalized quadratic sum has squared modulus at most $q\gcd(2b,q)$ for leading coefficient $ab$, $b=1,11$, by squaring and summing first over one variable at fixed difference. In the quartic sum, extend the remaining sum of squares to all $a$ and apply orthogonality, taking absolute values after the congruence is imposed. This gives a bound independent of the twist.
+
+\para{Average size of the complete sums.}We need $\sum_{q\le Z}qC(q)\ll(\log(2Z))^4$. For odd $p$ the count in (3) at $q=p^j$ is at most
+\[
+p^{2j-2\lceil j/4\rceil}+\sum_{0\le t<j/4}4p^{j+2t}.
+\]
+The first term counts the zero fourth powers. Otherwise both valuations are $t$, and after choosing the first unit part the second has at most four possible residues modulo $p^{j-4t}$ and $p^{3t}$ lifts per residue. At $j=1$ the count is at most $4p$. Thus $\sum_{j\ge2}p^jC(p^j)\ll p^{-2}$ by geometric summation. At $2$ reduce the modulus by one power of two, with four lifts per pair. Here there are at most eight fourth roots of unity modulo $2^a$, since for $a\ge3$ the unit group is $C_2\times C_{2^{a-2}}$. The count with eight in place of four still gives a convergent local sum. Multiplicativity and Mertens' estimate now give the claim.
+
+\para{Local factors.}For $p\nmid22$, put $\rho_j=\#\{w\bmod p^j:2w^4\equiv N\bmod p^j\}$, $\rho_0=1$. Completing squares and evaluating the two ordinary Gauss sums gives
+\[
+A_{p^j}(N)=\Bigl(\frac{-11}{p}\Bigr)^{\!j}\,\frac{\rho_j-\rho_{j-1}}{p^j}.
+\]
+Indeed the product of quadratic sums is $p^j\leg{-11}{p}^j$ and the sum over units is the difference of full character sums at $p^j$ and $p^{j-1}$. Factoring out the valuation of $w$ as above gives $\rho_j\le4p^{j-\lceil j/4\rceil}$, so $\sum_{j\ge1}|A_{p^j}(N)|\ll1/p$ uniformly. At $2$ the odd derivative $2r+1$ gives density $2$ for odd $N$ and $0$ for even $N$ at every level.
+
+\para{The factor at 11.}Let $q=11^j$ and $11\nmid a$. Since $P(r,s,w)=r^2+r+11(s^2+s)+3+2w^4$, the complete sum factors as $B_q(a)=q^{-3}\e(3a/q)\,G_1G_{11}S$, where
+\[
+G_1=\sum_{r\bmod q}\e\Bigl(\frac{a(r^2+r)}{q}\Bigr),\qquad
+G_{11}=\sum_{s\bmod q}\e\Bigl(\frac{11a(s^2+s)}{q}\Bigr),\qquad
+S=\sum_{w\bmod q}\e\Bigl(\frac{2aw^4}{q}\Bigr).
+\]
+Since $2$ is invertible modulo $11$, completing the square turns $G_1$ into an ordinary Gauss sum, so $|G_1|=q^{1/2}$. In $G_{11}$ the phase depends only on $s$ modulo $11^{j-1}$, so $G_{11}=11\sum_{s\bmod 11^{j-1}}\e(a(s^2+s)/11^{j-1})$ and $|G_{11}|=11^{(j+1)/2}$. For the quartic sum, the map $w\mapsto w^4$ on $(\mathbb Z/11)^\times$ has image the squares, since $\gcd(4,10)=2$; hence at $j=1$ the sum $S$ is an ordinary Gauss sum and $|S|=11^{1/2}$. For $j\ge2$ the units contribute nothing: writing $w=w_0+11^{j-1}t$ with $w_0$ a unit, the phase changes by $\e(8aw_0^3t/11)$, and the sum over $t$ modulo $11$ vanishes. The multiples $w=11w'$ give $11^{j-1}$ when $j\le4$, and $11^3$ times the same sum at level $j-4$ when $j>4$. By induction $|S|\le11^{3j/4}$ for every $j\ge1$. Therefore
+\[
+|B_{11^j}(a)|\le 11^{-3j}\cdot11^{j/2}\cdot11^{(j+1)/2}\cdot11^{3j/4}=11^{1/2-5j/4},
+\qquad
+|A_{11^j}(N)|<11^{1/2-j/4},
+\]
+the second because $A_{11^j}(N)$ sums fewer than $11^j$ terms of this size. Both bounds are uniform in $N$. In particular $\sum_{j\ge1}|A_{11^j}(N)|\ll1$.
+
+At every odd $p\ne11$ choose $w=0$ or $1$ with $N-2w^4\not\equiv0\bmod p$. Every nonzero residue is a sum of a square and eleven times a square, since the two translated square sets have sizes summing to $p+1$. This gives a nonsingular solution. For $p=11$ and $11\mid N$ use $w=1$ and $(r+1/2)^2\equiv-2\bmod 11$. Here $\partial P/\partial s=22(s+\tfrac12)$ vanishes modulo $11$, but $\partial P/\partial r=2(r+\tfrac12)$ does not. Each nonsingular solution has $p^2$ lifts per level. Hence the small-prime factors have a uniform positive lower bound on the target set, and the large-prime factors are $1+O(1/p)$. This proves the lower bound in the lemma.
+
+\section{From rational frequencies to the finite product}
+
+For any collection of distinct reduced fractions in $[0,1)$ with denominators $\le Y^2$, their circular spacing is at least $Y^{-4}\ge X^{-1}$. The dual large sieve [4] therefore gives
+\begin{equation}
+\sum_{11X\le N\le22X}\Bigl|\sum_{a/q}c_{a/q}\e(-Na/q)\Bigr|^2\ll X\sum_{a/q}|c_{a/q}|^2.\tag{4}
+\end{equation}
+On the target set, expanding the logarithm at large primes gives $\log\Pi_Y(N)=\sum_{p^j\le Y}A_{p^j}(N)+O(1)$, by the summable squared errors from Section 3. Equations (3) and (4) give the claimed logarithmic second moment, since $\sum_qC(q)<\infty$ by dyadic summation.
+
+\para{Truncating the product.}We claim that
+\begin{equation}
+\sum_{11X\le N\le22X}\Bigl|\Pi_Y(N)-\sum_{q\le Y}A_q(N)\Bigr|^2\ll X\cL^C/Y.\tag{5}
+\end{equation}
+To see this, expand the product and order each term's prime-power factors by decreasing prime. Every term with denominator greater than $Y$ has a unique first partial product $d>Y$. Then $Y<d\le Y^2$. If $p$ is its least prime divisor, the remaining choices give exactly the product $F_p(N)$ of the factors of $\Pi_Y$ for primes below $p$. Thus the difference in (5) is a sum of $A_d(N)F_p(N)$ over the possible first crossings. The conditions on $d$ are that every exact prime-power factor is at most $Y$ and $d/p^{v_p(d)}\le Y$.
+
+Order these $d$ by increasing $p$. The supremum and total variation of the weights $F_p(N)$ are $\ll\cL^C$, uniformly in $N$, by the local absolute bounds in Section 3 and $\prod_{p\le Y}(1+O(1/p))\ll\cL^C$. Partial summation therefore bounds the difference by $\cL^C$ times the largest absolute prefix sum of the ordered $A_d(N)$. Pad the list with zeros to a power of two. A prefix is a union of $O(\cL)$ dyadic blocks. Cauchy's inequality bounds its square by $O(\cL)$ times the sum of squared block sums over all levels. At each level the blocks are disjoint, so (4) and (3) bound their total squared norm by $O(X\sum_{Y<d\le Y^2}C(d))\ll X\cL^4/Y$. This proves (5).
+
+\section{Estimates on the circle}
+
+Write $\alpha=a/q+t/X$, $(a,q)=1$. Use as major arcs the disjoint regions $q\le Y$, $|t|\le Y/q$ on the circle. Disjointness follows from $2Y^2<X$ for large $X$. The model there is $XYB_q(a)I(t)$. Its Fourier coefficients, after extending each $t$ integral to the line, are
+\[
+YJ(N/X)\sum_{q\le Y}A_q(N).
+\]
+The tails have squared norm $\ll XY\cL^4$ on our interval. In fact, at fixed $|t|\ge1$ the inner sum over $Y/|t|<q\le Y$ has norm $\ll(X|t|\cL^4/Y)^{1/2}$ by (3) and (4). Multiply by $Y|I(t)|$ and integrate using the triangle inequality in $\ell^2$. By (5) replacing the extended sum by the product costs $\ll XY\cL^C$ in squared norm.
+
+\para{Major-arc error.}Poisson summation in each residue class gives $T(a/q+t/X)$ as $XY$ times the sum over $\bm j\in\mathbb Z^3$ of $B_q(a;\bm j)$ multiplied by a phase of modulus one independent of $a$ and the integral
+\[
+I_{\bm j}=\int W(\bm x)\,\e\Bigl(t\Phi(\bm x)-\frac{Uj_1x_1+Uj_2x_2+Yj_3x_3}{q}\Bigr)d\bm x.
+\]
+The phase is $\e((j_1+j_2)/(2q))$. The zero mode is the model. On the major arcs, for each $A>0$,
+\[
+\sum_{\bm j\ne0}|I_{\bm j}|\ll_A(q/Y)(1+|t|)^{-A}.
+\]
+Indeed a nonzero quadratic frequency has size at least $U/q$, dominating $|t|\le Y/q$ by a factor tending to infinity. Repeated integration by parts bounds its one-dimensional integral by $O_B((q/(U|j_i|))^B)$ for any fixed $B$. With both quadratic frequencies zero their integrals decay faster than any power of $1+|t|$. The sum of absolute quartic integrals over $j_3\ne0$ is $O((q/Y)^2(1+|t|)^2)$ by two integrations by parts against the linear phase. This is bounded throughout the arcs. For the first case use $U\ge Y^2$ and take $B>A+2$. For the second use the rapid decay of the quadratic integrals.
+
+In particular, the phases from the shifts by $1/2$ have no effect on the norm over $a$. The triangle inequality over $\bm j$ in the $\ell^2$ norm over $a$, followed by (3) and $d\alpha=dt/X$, bounds the integrated squared error by
+\[
+\ll XY^2\sum_{q\le Y}C(q)(q/Y)^2\ll XY\cL^4.
+\]
+
+\para{Minor arcs.}Dirichlet approximation covers the circle by $q\le U$, $|t|\le2U/q$. For either quadratic factor of $T$ on such an arc, Poisson summation and the quadratic bound of Section 3 give
+\[
+|F(\alpha)|\ll Uq^{-1/2}(1+|t|)^{-1/2}.
+\]
+Indeed only a bounded number of frequencies $j$ can have $|Uj/q|\le C_0(1+|t|)$ for a fixed sufficiently large $C_0$. For these use the second derivative estimate for the integral, or the trivial estimate if $|t|\le1$. The remaining integrals sum to $O((q/U)^2)$ by integration by parts, which suffices since $1+|t|\ll U/q$.
+
+Let $H(\alpha)=\sum_wk(w/Y)\e(2\alpha w^4)$. For $q\asymp Q$ in a dyadic block, at each fixed $t$,
+\[
+\sum_{q\asymp Q}\ \sideset{}{^*}\sum_{a\bmod q}|H(a/q+t/X)|^2\ll Q^2Y+QY^2\cL^{10}.
+\]
+Extend to all residues $a$ and use orthogonality. The diagonal gives the first term. A pair of distinct $w,z\in[1,Y]$ contributes at most $2Q\,\tau(2|w^4-z^4|)$, where $\tau$ is the divisor function.
+
+For the off-diagonal bound, factor $|w^4-z^4|=|w-z|(w+z)(w^2+z^2)$ and use H\"older with exponents $3,3,3$. The sums of the cubed divisor counts for the first two factors are each $\ll Y^2\cL^7$. For the last they are $\ll Y^2\cL^{15}$ since $r_2(l)\le4\tau(l)$ by the two-squares formula. Here $\sum_{l\le V}\tau(l)^j\ll V\log(2V)^{2^j-1}$ follows by $\tau(l)^j\le d_{2^j}(l)$ and summing the ordered factorization function. The prime-power inequality follows by recording a $j$-tuple of exponents between $0$ and $a$ as the multiplicities of the subsets $\{i:e_i\ge t\}$ for $1\le t\le a$. This gives the exponent $(7+7+15)/3<10$.
+
+Dyadically group $1+|t|\asymp B$ and $q\asymp Q$. Off the major arcs $QB\gg Y$, and the bounds just proved give a contribution to $\int_{\mathrm{minor}}|T|^2$ of at most
+\[
+\ll\frac{X^2}{Q^2B^2}\,\frac BX\,(Q^2Y+QY^2\cL^{10})=X\Bigl(\frac YB+\frac{Y^2\cL^{10}}{QB}\Bigr).
+\]
+The first term sums to $O(XY\log X)$. For the second, at $Q\le Y$ sum $1/B$ over $B\gg Y/Q$, then sum the $O(\cL)$ choices of $Q$. For $Q>Y$ sum the geometric tail in $1/Q$. This gives $O(XY\cL^{11})$ for the second term. Bessel's inequality for both arc errors completes (2). In particular, the diagonal term contributes just one factor of $\log X$. All the other logarithmic losses depend on $Y$, which will matter when $Y$ is near $\log X$.
+
+\section{Deducing Theorem 1}
+
+Set $Y=X^{1/4}$. By (2), the lower bound for $\Pi_Y$ and $J\asymp1$, we have $D(11m)\gg Y\cL^{-C}$ outside $O(X^{3/4}(\log X)^C)$ odd $m$. For any term with positive weight, $u=2r+1$ and $v=2s+1$. Each $w$ contributes $O_\delta(X^\delta)$ for every $\delta>0$. Indeed $u+v\sqrt{-11}$ has norm $4(N-2w^4)$, and unique factorization of ideals in the full ring of integers gives at most $\tau(4(N-2w^4))$ ideals of that norm, each with at most two generators. Taking $\delta<\varepsilon$ and absorbing logarithms gives the first claim.
+
+\para{Small square values.}For the second claim take $Y=\min(X^{1/4},L(X)\log X)$. Equation (2) gives squared error $o(XY^2)$. For fixed $K>0$, all but $O(X/K^2)+o_K(X)$ eligible $m$ have $\Pi_Y(11m)\ge e^{-K}$ and $D(11m)\gg e^{-K}Y$. If $D_w$ denotes one $w$'s contribution, then
+\[
+\sum_m\sum_wD_w(11m)^2\ll XY\log X.
+\]
+For fixed $w$ the sum of squares over $m$ is bounded by the number of pairs with $u_1^2-u_2^2=11(v_2^2-v_1^2)$ and all coordinates $O(U)$. Factoring gives $ab=cd$ in a box of side $O(U)$ via an injective linear map. Zeros give $O(U^2)$ choices. Otherwise reduce $|a/c|=|d/b|$ to coprime terms of maximum $j$. There are $O(j)$ ratios and $O((U/j)^2)$ choices of multipliers, giving the bound. For each $m$ with $D(11m)\gg e^{-K}Y$ and fewer than $k$ distinct admissible squares in the prescribed range, Cauchy's inequality gives
+\[
+\sum_wD_w(11m)^2\ \ge\ D(11m)^2/k\ \gg\ e^{-2K}Y^2/k.
+\]
+The number of such $m$ is $O(ke^{2K}X\log X/Y)=o_K(X)$ for fixed $k$. Taking the upper density and then letting $K\to\infty$ proves the claim.\hfill$\square$
+
+\section{Why some inputs require large squares}
+
+Fix $0<\eta<1$. Choose $\delta>0$ so $5\delta<\min(\eta,1/4)$ and set $Z=\delta\log X$, $W_0=\lfloor c\log X\sqrt{\log\log X}\rfloor$, with $c>0$ chosen below. We will rule out every $h=w^2$ for $0\le w\le W_0$ and every $h=2^j\le\sqrt{11X}$. By (1), a prime $p\nmid22$ with $\leg{-11}{p}=-1$ rules out $h$ whenever
+\[
+p\parallel 11m-2h^2.
+\]
+Indeed if $p$ divides $u^2+11v^2$ it divides both $u$ and $v$. Call such primes inert.
+
+For each inert $p\le Z$ choose $11m/2$ modulo $p$ uniformly among the nonzero fourth powers, and lift uniformly modulo $p^2$, independently across primes. Make one adjustment. For inert $p\equiv5\bmod8$ up to a fixed cutoff $P_0$, use four times the fourth powers instead. If $h^2$ lies in the chosen coset, the chance of ruling it out is exactly $d_p/p$, where $d_p=\gcd(4,p-1)$. This follows by multiplying $d_p/(p-1)$ by $1-1/p$.
+
+Among inert primes, the classes $3,7$ together modulo $8$ have density $1/4$ among all primes, and the classes $1$ and $5$ each have density $1/8$. This follows from quadratic reciprocity, $\leg{-11}{p}=\leg{p}{11}$, and the Chinese remainder theorem modulo $88$. By Mertens' theorem in progressions [5], the product of $1-d_p/p$ over inert $p\le Z$ has order $(\log Z)^{-3/2}$. Omitting the class $5\bmod8$ gives order $(\log Z)^{-1}$.
+
+For $1\le w\le W_0$ the survival probability for $h=w^2$ is therefore
+\[
+\ll_{P_0}(\log Z)^{-3/2}\prod_{\substack{p\mid w\\ p\text{ inert}}}(1-d_p/p)^{-1}.
+\]
+The last product has bounded average over $w$, by expanding in squarefree divisors and using $\prod_p(1+O(p^{-2}))<\infty$. Thus the expected number of surviving positive $w$ is $O_{P_0}(W_0/(\log Z)^{3/2})$. The value $w=0$ adds at most one.
+
+When $h=2^j$ and $j$ is even, the same probability bound holds without the divisor product. For odd $j$, $h^2$ is four times a fourth power. Four is a fourth power modulo odd primes in classes $1,3,7$ modulo $8$ (one of $2,-2$ is a square), and is outside that subgroup in class $5$. Thus the odd-$j$ survival probability is
+\[
+\ll(\log Z)^{-1}(\log P_0)^{-1/2},
+\]
+with an absolute constant. There are $O(\log X)$ exponents. First choose $P_0$ sufficiently large in terms of $\delta$, then $c$ sufficiently small in terms of both. For large $X$ the expected total survivors are fewer than the $\sim Z/(2\log Z)$ inert primes in $(Z,2Z]$ by the prime number theorem in progressions. Choose an outcome with fewer survivors than these unused primes. Give each survivor a separate unused prime and impose $11m\equiv2h^2+p\bmod p^2$. Together with oddness all conditions define one class modulo a modulus at most
+\[
+2\prod_{p\le2Z}p^2=\exp((4+o(1))Z)\le X^{5\delta}.
+\]
+The number of $m$ in $[X,2X]$ satisfying these conditions is $\gg X^{1-5\delta}$. Each has no power-of-two value and no square value with $w\le W_0$. By Theorem 1 at most $O_\varepsilon(X^{3/4+\varepsilon})$ of them can fail to admit two distinct squares. Take $\varepsilon<1/4-5\delta$. More than $X^{1-\eta}$ remain, proving Theorem 2 with $c_\eta=c^2$.\hfill$\square$
+
+\section{Which powers of two are needed?}
+
+\begin{resultbox}
+\para{Finite result for $0\le n\le100\,000\,000$.}Adding just $2,8$ to the squares gives a representation at every index. Adding $2,8,32,128$ to the squares preserves the full distinction between zero, one and at least two representations at every index. Each of these two sets is the unique minimal set of additional powers of two for its stated task.
+\end{resultbox}
+
+With squares alone the only zeros in this interval are
+\[
+\boxed{\;50,\quad200,\quad1271,\quad3661,\quad4249,\quad5549,\quad15881.\;}
+\]
+There are $54$ singletons with squares alone, the last at $n=295\,964$. The program tests the two assertions above on all $7+54$ cases with fewer than two representations. At all other indices the assertions follow by inclusion. Even if all other powers of two are retained, deleting one required value gives the following changes in the count.
+\begin{center}
+\begin{tabular}{c|rrrr}
+deleted $h$ & 2 & 8 & 32 & 128\\\hline
+$n$ & 15881 & 200 & 479 & 2000\\
+before & 1 & 1 & 2 & 2\\
+after & 0 & 0 & 1 & 1
+\end{tabular}
+\end{center}
+This proves necessity. A stronger conjecture suggested by the computation is that squares alone give at least two triples for every $n>295\,964$. Together with the finite check this would imply Sun's conjecture.
+
+Some caution is due here. For sums of two squares and a fourth power, Dietmann and Elsholtz [7] showed that $x^2+y^2+z^4=p^2$ has no solution in positive integers for primes $p\equiv7\bmod8$, although there is no congruence obstruction; so $\gg N^{1/2}/\log N$ integers up to $N$ that pass every local test are still not of that form with positive integers. In our count $h=0$ is allowed, the analogue of permitting $z=0$, so the analogy is not exact. It shows, however, that local solubility and density heuristics alone cannot settle such a statement on a thin set of inputs. Theorem~2 is a quantitative relative of the same phenomenon, for small rather than all square values, and the stronger conjecture rests only on the finite evidence.
+
+\section{Scope and reproducibility}
+
+After the finite check, it remains to prove $a(n)\ge2$ for every $n>100\,000\,000$, or to exhibit a failure. The analytic estimates are independent of this check.
+
+\para{Example.}For $n=200$ the sole admissible value is $h=8$, with positive pair $(81,31)$. Section 1 gives $u=81$, $v=-31$, hence $(x,y,z)=(-3,0,14)$ after inversion.
+
+\para{Running the check.}The source file \texttt{verify.cpp} is supplied with this note, in the repository \url{https://github.com/luckyseoul/a283366-square-values} and in the archived record \url{https://doi.org/10.5281/zenodo.25125825}. Its SHA-256 checksum is
+\begin{center}
+\small\texttt{1525ac2060984ba37cedb5ab374cd356061d82b19715057bb2497a9a37f1e887}.
+\end{center}
+Compile it with a C++17 compiler and run
+\begin{verbatim}
+g++ -O3 -std=c++17 verify.cpp -o verify
+./verify 100000000
+\end{verbatim}
+Adding \texttt{-fopenmp} parallelizes the main loop; the output is the same. The program prints the comparison with direct enumeration, the zeros and singletons of $a(n)$, the zeros and singletons with squares alone, the two assertions of Section 8, and, for each of $h=2,8,32,128$ deleted with all other powers retained, the first index where a zero appears and the first index where the capped count changes. The large run uses about 1.1 GB. For each positive odd pair the table index is $\lfloor(u^2+11v^2)/8\rfloor$, since the numerator is $4\bmod8$. All arithmetic is in unsigned 64-bit integers: at $n=10^8$ the bound $4N$ for $u^2+11v^2$ exceeds $8.8\times10^9$, beyond the range of 32-bit integers. The check for zero and one is exact with each count capped at two. The small comparison uses uncapped counts on both sides.
+
+\section*{\textcolor{accent}{References}}
+\small\sloppy
+\setlength{\parskip}{0.35em}
+
+[1] Z.-W. Sun, Sequence A283366 in The On-Line Encyclopedia of Integer Sequences, 6 March 2017. \texttt{https://oeis.org/A283366}.
+
+[2] H. Davenport and H. Heilbronn, Note on a result in the additive theory of numbers, \emph{Proc. London Math. Soc.} (2) \textbf{43} (1938), 142--151. \texttt{10.1112/plms/s2-43.2.142}.
+
+[3] T. D. Wooley, On Linnik's conjecture: sums of squares and microsquares, \emph{Int. Math. Res. Not.} \textbf{2014} (20), 5713--5736. \texttt{10.1093/imrn/rnt132}.
+
+[4] H. L. Montgomery and R. C. Vaughan, The large sieve, \emph{Mathematika} \textbf{20} (1973), 119--134. \texttt{10.1112/S0025579300004708}.
+
+[5] K. S. Williams, Mertens' theorem for arithmetic progressions, \emph{J. Number Theory} \textbf{6} (1974), 353--359. \texttt{10.1016/0022-314X(74)90032-8}.
+
+[6] Y.-C. Sun and L. Zhao, The optimal scale in Linnik's microsquare problem for almost all integers, preprint (2026), \texttt{arXiv:2609.13894}.
+
+[7] R. Dietmann and C. Elsholtz, Sums of two squares and one biquadrate, \emph{Funct. Approx. Comment. Math.} \textbf{38} (2008), 233--234. \texttt{10.7169/facm/1229696542}.
+
+\end{document}

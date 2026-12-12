@@ -1,0 +1,13 @@
+Part 1: formula (1) vs direct enumeration, 0 <= n <= 15881: 0 mismatches
+Part 2: 0 <= n <= 100000000
+  zeros of a(n) (0):
+  singletons of a(n) (13): 19 32 47 115 200 974 1271 2240 2549 3185 4865 9254 15881
+Part 3: squares alone
+  zeros (7): 50 200 1271 3661 4249 5549 15881
+  singletons (54): 0 5 19 20 25 26 32 47 109 115 116 140 404 479 691 824 974 1169 1181 1532 1572 1736 1754 1841 2000 2240 2261 2296 2396 2549 2555 2924 3185 3269 3286 3419 3505 3734 4865 6771 8222 9254 10126 10646 13025 15209 15286 16184 22316 48251 63851 69119 145261 295964
+  squares + {2,8} positive at every n: yes
+  squares + {2,8,32,128} keeps zero / one / at least two at every n: yes
+  delete h = 2, keep all other powers: first new zero at n = 15881 (1 -> 0); first change at n = 0 (2 -> 1)
+  delete h = 8, keep all other powers: first new zero at n = 200 (1 -> 0); first change at n = 25 (2 -> 1)
+  delete h = 32, keep all other powers: no new zero; first change at n = 479 (2 -> 1)
+  delete h = 128, keep all other powers: no new zero; first change at n = 2000 (2 -> 1)
