@@ -32,7 +32,7 @@ Compile the note with `pdflatex` (run twice) in `paper/`.
 
 ## Archive
 
-Zenodo: [10.5281/zenodo.25125825](https://doi.org/10.5281/zenodo.25125825)
+Zenodo: [10.5281/zenodo.25125824](https://doi.org/10.5281/zenodo.25125824)
 
 ## License
 
